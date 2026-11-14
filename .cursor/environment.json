@@ -1,0 +1,4 @@
+{
+  "name": "The Sanctuary Initiative",
+  "install": "bash .cursor/install.sh"
+}
