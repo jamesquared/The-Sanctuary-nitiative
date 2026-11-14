@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate | Fund The War Chest | The Sanctuary Initiative</title>
+    <meta name="description" content="Support The Sanctuary Initiative. Your donation funds housing, micro-business startups, and operator development in Spartanburg, SC.">
+    <link rel="canonical" href="https://thesanctuaryinitiative.com/donate/">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #020617; color: #f8fafc; line-height: 1.6; }
+        .container { max-width: 600px; margin: 0 auto; padding: 0 20px; }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #1e293b; z-index: 1000; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; height: 64px; max-width: 1200px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #f59e0b; text-decoration: none; font-family: Georgia, serif; }
+        .back-link { color: #94a3b8; text-decoration: none; font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; }
+        .back-link:hover { color: #f59e0b; }
+        
+        .hero { padding: 120px 0 40px; text-align: center; background: linear-gradient(135deg, #0f172a 0%, #020617 100%); }
+        .hero h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; font-family: Georgia, serif; }
+        .hero h1 span { color: #f59e0b; }
+        .hero p { color: #94a3b8; font-size: 1.125rem; max-width: 500px; margin: 0 auto; }
+        
+        .donation-container { padding: 40px 0; }
+        
+        .impact-card { background: rgba(30, 41, 59, 0.5); border: 1px solid #334155; border-radius: 1rem; padding: 1.5rem; margin-bottom: 2rem; text-align: center; }
+        .impact-card h3 { color: #f59e0b; margin-bottom: 0.5rem; }
+        .impact-card p { color: #94a3b8; font-size: 0.9rem; }
+        
+        .amount-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .amount-btn { background: rgba(30, 41, 59, 0.8); border: 2px solid #334155; color: #f8fafc; padding: 1.5rem 1rem; border-radius: 0.75rem; cursor: pointer; transition: all 0.2s; text-align: center; text-decoration: none; display: block; }
+        .amount-btn:hover { border-color: #f59e0b; background: rgba(245, 158, 11, 0.1); transform: translateY(-2px); }
+        .amount-btn .amount { font-size: 1.5rem; font-weight: 700; display: block; margin-bottom: 0.25rem; }
+        .amount-btn .label { font-size: 0.75rem; opacity: 0.8; }
+        .amount-btn.featured { border-color: #f59e0b; background: linear-gradient(135deg, rgba(217, 119, 6, 0.2), rgba(245, 158, 11, 0.1)); }
+        
+        .custom-amount { margin-bottom: 2rem; }
+        .custom-amount label { display: block; color: #94a3b8; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .custom-amount-input { display: flex; align-items: center; background: rgba(30, 41, 59, 0.5); border: 2px solid #334155; border-radius: 0.5rem; padding: 0 1rem; }
+        .custom-amount-input span { color: #f59e0b; font-size: 1.5rem; font-weight: 700; margin-right: 0.5rem; }
+        .custom-amount-input input { flex: 1; background: transparent; border: none; color: #f8fafc; font-size: 1.5rem; padding: 1rem 0; outline: none; }
+        
+        .btn-donate { width: 100%; background: linear-gradient(135deg, #d97706, #f59e0b); color: #020617; border: none; padding: 1.25rem; border-radius: 0.5rem; font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: all 0.2s; text-decoration: none; display: block; text-align: center; }
+        .btn-donate:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3); }
+        
+        .secure-badge { text-align: center; margin-top: 1.5rem; color: #64748b; font-size: 0.75rem; }
+        
+        .progress-bar { background: rgba(30, 41, 59, 0.5); border-radius: 1rem; height: 1.5rem; overflow: hidden; margin: 1rem 0; }
+        .progress-fill { background: linear-gradient(90deg, #d97706, #f59e0b); height: 100%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.75rem; color: #020617; }
+        
+        .testimonial { background: rgba(245, 158, 11, 0.1); border-left: 4px solid #f59e0b; padding: 1rem 1.5rem; margin: 2rem 0; border-radius: 0 0.5rem 0.5rem 0; }
+        .testimonial p { color: #cbd5e1; font-style: italic; font-size: 0.9rem; }
+        .testimonial .author { color: #f59e0b; font-size: 0.8rem; margin-top: 0.5rem; }
+        
+        .payment-options { background: rgba(30, 41, 59, 0.3); border-radius: 1rem; padding: 1.5rem; margin: 2rem 0; }
+        .payment-options h3 { color: #f1f5f9; margin-bottom: 1rem; font-size: 1.1rem; }
+        .payment-method { display: flex; align-items: center; gap: 1rem; padding: 1rem; background: rgba(15, 23, 42, 0.5); border-radius: 0.5rem; margin-bottom: 0.75rem; border: 1px solid #334155; }
+        .payment-method svg { width: 24px; height: 24px; color: #f59e0b; }
+        .payment-method strong { color: #f1f5f9; display: block; }
+        .payment-method span { color: #94a3b8; font-size: 0.875rem; }
+        
+        footer { background: #0f172a; border-top: 1px solid #1e293b; padding: 40px 0; text-align: center; }
+        footer p { color: #64748b; font-size: 0.875rem; }
+        
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .amount-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container" style="max-width: 1200px;">
+            <a href="/" class="logo">THE SANCTUARY</a>
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h1>FUND THE <span>WAR CHEST</span></h1>
+            <p>You aren't just donating—you're buying fuel for an engine that's already running.</p>
+        </div>
+    </div>
+
+    <div class="donation-container">
+        <div class="container">
+            <!-- Progress -->
+            <div class="impact-card">
+                <h3>MICRO-BUSINESS STARTUP FUND</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 30%;">30% FUNDED</div>
+                </div>
+                <p><strong style="color: #f59e0b;">$4,500</strong> raised of <strong>$15,000</strong> goal</p>
+            </div>
+            
+            <!-- Testimonial -->
+            <div class="testimonial">
+                <p>"Your donation doesn't just house someone—it transforms them into an operator. We don't do handouts; we build hustlers."</p>
+                <div class="author">— BILLYMON, Founder</div>
+            </div>
+            
+            <!-- Amount Selection -->
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem; font-family: Georgia, serif;">CHOOSE YOUR <span style="color: #f59e0b;">IMPACT</span>:</h2>
+            
+            <div class="amount-grid">
+                <!-- STRIPE PAYMENT LINKS - LIVE -->
+                <a href="https://buy.stripe.com/14AbJ0eP32su5xseR08g000" class="amount-btn" target="_blank">
+                    <span class="amount">$25</span>
+                    <span class="label">One Week of Transportation</span>
+                </a>
+                <a href="https://buy.stripe.com/6oU5kC9uJ2su1hc8sC8g001" class="amount-btn" target="_blank">
+                    <span class="amount">$50</span>
+                    <span class="label">Work Boots & Safety Gear</span>
+                </a>
+                <a href="https://buy.stripe.com/7sY28q8qF1oq8JEaAK8g002" class="amount-btn featured" target="_blank">
+                    <span class="amount">$100</span>
+                    <span class="label">Micro-Business Seed Capital ⭐</span>
+                </a>
+                <a href="https://buy.stripe.com/5kQ7sK0YdaZ0e3Y7oy8g003" class="amount-btn" target="_blank">
+                    <span class="amount">$250</span>
+                    <span class="label">One Week of Housing</span>
+                </a>
+                <a href="https://buy.stripe.com/3cI3cufT70kme3YeR08g004" class="amount-btn" target="_blank">
+                    <span class="amount">$500</span>
+                    <span class="label">Full Operator Sponsorship</span>
+                </a>
+                <a href="#custom" class="amount-btn" onclick="showCustomAmount(); return false;">
+                    <span class="amount">Custom</span>
+                    <span class="label">Your Own Amount</span>
+                </a>
+            </div>
+            
+            <!-- Custom Amount -->
+            <div class="custom-amount" id="custom-amount-section" style="display: none;">
+                <label>Enter Your Custom Amount</label>
+                <div class="custom-amount-input">
+                    <span>$</span>
+                    <input type="number" id="custom-amount-input" placeholder="0.00" min="1" step="1">
+                </div>
+                <a href="#" class="btn-donate" style="margin-top: 1rem;" onclick="processCustomDonation(); return false;">PROCEED TO CHECKOUT →</a>
+            </div>
+            
+            <!-- Payment Options Info -->
+            <div class="payment-options">
+                <h3>Payment Methods Accepted</h3>
+                <div class="payment-method">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                    <div>
+                        <strong>Credit/Debit Card</strong>
+                        <span>Visa, Mastercard, Amex, Discover</span>
+                    </div>
+                </div>
+                <div class="payment-method">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <div>
+                        <strong>Bank Transfer (ACH)</strong>
+                        <span>Direct from your bank account</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alternative Methods -->
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="color: #64748b; margin-bottom: 1rem;">Prefer to donate another way?</p>
+                <p style="color: #94a3b8; font-size: 0.9rem;">
+                    💵 <strong>CashApp:</strong> $TheSanctuarySC<br>
+                    📧 <strong>Venmo:</strong> @Sanctuary-Initiative<br>
+                    🏦 <strong>Check:</strong> Mail to 301 Drifty Wind Run, Duncan, SC 29334<br>
+                    📞 <strong>Phone:</strong> Call (864) 437-0117 to donate by phone
+                </p>
+            </div>
+            
+            <div class="secure-badge">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" style="width: 16px; height: 16px; vertical-align: middle; margin-right: 0.25rem;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                Secure payment processing by Stripe • Tax-deductible (pending 501c3 status)<br>
+                <small>The Sanctuary Initiative, LLC • EIN: 41-4803945</small>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>The Sanctuary Initiative, LLC • 301 Drifty Wind Run, Duncan, SC 29334</p>
+            <p style="margin-top: 0.5rem;">EIN: 41-4803945 • Questions? Call (864) 437-0117</p>
+        </div>
+    </footer>
+
+    <script>
+        function showCustomAmount() {
+            document.getElementById('custom-amount-section').style.display = 'block';
+            document.getElementById('custom-amount-input').focus();
+        }
+        
+        function processCustomDonation() {
+            const amount = document.getElementById('custom-amount-input').value;
+            if (!amount || amount < 1) {
+                alert('Please enter a valid amount');
+                return;
+            }
+            const subject = `Custom Donation: $${amount}`;
+            const body = `I would like to make a custom donation of $${amount} to The Sanctuary Initiative. Please contact me with payment instructions.`;
+            window.location.href = `mailto:info@thesanctuaryinitiative.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+    </script>
+</body>
+</html>
